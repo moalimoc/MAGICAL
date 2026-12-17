@@ -6,6 +6,31 @@ This is the top-level MAGICAL flow repository. In MAGICAL, we maintain seperate 
 
 This project is currently still under active development.
 
+# This fork #
+
+This is [Mohamed Aly](https://github.com/moalimoc)'s fork of upstream [MAGICAL](https://github.com/magical-eda/MAGICAL) ([magical-eda](https://github.com/magical-eda)). MAGICAL remains the original analog IC layout flow.
+
+This is a personal project. It was proposed by Dr. Yehdhih Ould Mohamed Moctar, senior software engineer at Siemens (PhD).
+
+## Aim
+
+Sequential analog routing is sensitive to net order. Each finished route uses space and can block later nets. A flexible net routed first can take the only legal corridor for a constrained net. Routing the constrained net first may let both complete.
+
+```mermaid
+flowchart LR
+  A[Nets to route] --> B{Which net first?}
+  B -->|Flexible net first| C[Corridor taken]
+  C --> D[Constrained net may fail]
+  B -->|Constrained net first| E[Corridor kept]
+  E --> F[Both nets may complete]
+```
+
+The figure shows why order matters. The same router and the same analog constraints can still succeed or fail, depending on which net is routed first.
+
+The aim is configurable net ordering for analog IC routing in MAGICAL. The work should improve routing completion and quality. It does not replace AnaRoute. It does not relax analog constraints. Machine learning and reinforcement learning are outside the required scope.
+
+This README change does not add the ordering hook. Later work is to find a safe hook in the existing scheduler, keep power-routing phases, symmetry groups, matching, and other dependencies, and compare selectable orders (existing, random, HPWL, constraint-first, and a weighted feature score).
+
 # Dependency #
 
 - Python 3.7 and additional packages
